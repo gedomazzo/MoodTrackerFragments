@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="happy_color">#E8F5E9</color>
+    <color name="neutral_color">#FFF9C4</color>
+    <color name="sad_color">#FFCDD2</color>
+</resources>

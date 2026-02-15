@@ -1,0 +1,33 @@
+package com.example.emptyviewactivity;
+
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+public class HappyFragment extends Fragment {
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        // השורה הזו מחברת בין קובץ ה-Java לקובץ ה-XML של הפרגמנט
+        return inflater.inflate(R.layout.fragment_happy, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        TextView nameTextView = view.findViewById(R.id.name_text_view);
+        if (getArguments() != null) {
+            String name = getArguments().getString("name");
+            if (name != null && !name.isEmpty()) {
+                nameTextView.setText("Hello, " + name + "!");
+            }
+        }
+    }
+}
